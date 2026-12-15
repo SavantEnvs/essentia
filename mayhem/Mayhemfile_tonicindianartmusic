@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: tonicindianartmusic
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/tonicindianartmusic/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_tonicindianartmusic
+    libfuzzer: true
+    timeout: 10

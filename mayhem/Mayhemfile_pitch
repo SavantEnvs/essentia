@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: pitch
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/pitch/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_pitch
+    libfuzzer: true
+    timeout: 10

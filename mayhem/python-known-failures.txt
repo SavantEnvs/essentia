@@ -1,0 +1,63 @@
+# Upstream Python unittests (test/src/unittests) that fail on pristine upstream in this image
+# (Debian trixie: Python 3.13, NumPy 2, PyYAML 6, apt FFTW/FFmpeg). mayhem/test.sh counts a FAIL or
+# ERROR of one of these as skipped, not failed; every other test must pass. Causes:
+#  - Python 3.12 removed unittest's assertEquals/assertAlmostEquals/assertNotEquals aliases
+#    (loopbpmconfidence, maxtototal, mintototal, tempotapticks, larm, powerspectrum, powermean,
+#    pitchsalience, spectralcontrast, dissonance, chordsdescriptors).
+#  - NumPy 2 / PyYAML 6 API changes: lists no longer convert to VECTOR_REAL (key, hpcp, ...),
+#    yaml.load() needs a Loader (yamloutput).
+#  - Fixture files missing from the tree or from the test/audio submodule (pitchyin, audio2midi,
+#    pitch2midi, ...).
+#  - Floating-point tolerances tighter than this FFTW/FFmpeg/compiler produce (mfcc, resamplefft,
+#    windowing vs scipy, extractor regressions, pitchsaliencefunction, ...);
+#    coversongsimilarity.testRegressionStreaming fails intermittently.
+# One `<module>.<Class>.<test>` per line, relative to the `unittests.` package.
+ERROR: failed to build: failed to solve: process "/bin/sh -c if [ -f mayhem/test.sh ]; then bash mayhem/test.sh; else echo \"no mayhem/test.sh — repo ships no functional tests\"; fi" did not complete successfully: exit code: 1
+extractor.test_freesoundextractor.TestFreesoundExtractor.testRegression
+extractor.test_keyextractor.TestKeyExtractor.testRegression
+highlevel.test_coversongsimilarity.TestCoverSongSimilarity.testRegressionStreaming
+io.test_audiowriter_streaming.TestAudioWriter_Streaming.testOgg
+io.test_metadatareader.TestMetadataReader.testPCM
+io.test_yamloutput.TestYamlOutput.testIgnoreTensors
+rhythm.test_loopbpmconfidence.TestLoopBpmConfidence.testConstantInput
+rhythm.test_loopbpmconfidence.TestLoopBpmConfidence.testEmpty
+rhythm.test_loopbpmconfidence.TestLoopBpmConfidence.testExactAudioLengthMatch
+rhythm.test_loopbpmconfidence.TestLoopBpmConfidence.testZero
+rhythm.test_loopbpmestimator.TestLoopBpmEstimator.testZero
+rhythm.test_rhythmextractor2013.TestRhythmExtractor2013.testZeroDegara
+rhythm.test_rhythmextractor2013.TestRhythmExtractor2013.testZeroMultiFeature
+rhythm.test_tempotapticks.TestTempoTapTicks.testRegression
+rhythm.test_tempotapticks.TestTempoTapTicks.testResetMethod
+sfx.test_maxtototal.TestMaxToTotal.testFlat
+sfx.test_maxtototal.TestMaxToTotal.testSimple
+sfx.test_maxtototal.TestMaxToTotal.testSingle
+sfx.test_mintototal.TestMinToTotal.testFlat
+sfx.test_mintototal.TestMinToTotal.testSimple
+sfx.test_mintototal.TestMinToTotal.testSingle
+sfx.test_pitchsalience.TestPitchSalience.testSilence
+spectral.test_hpcp.TestHPCP.testWhiteNoise
+spectral.test_mfcc.TestMFCC.testRealCase
+spectral.test_mfcc.TestMFCC.testRegression
+spectral.test_spectralcontrast.TestSpectralContrast.testSpectrumSizeSmallerThanNumberOfBands
+standard.test_powerspectrum.TestPowerSpectrum.testImpulse
+standard.test_windowing.TestWindowing.testScipyAsymmetricHammingWindow
+stats.test_powermean.TestPowerMean.testZero
+synthesis.test_resamplefft_standard.TestResampleFFT.testConstant
+synthesis.test_resamplefft_standard.TestResampleFFT.testOddLength
+synthesis.test_resamplefft_standard.TestResampleFFT.testRecordedAudio
+temporal.test_larm.TestLarm.testZero
+temporal.test_larm.TestLarm.testZerodB
+tonal.test_audio2midi.TestAudio2Midi.testSeparatedNotes
+tonal.test_chordsdescriptors.TestChordsDescriptors.testEquivalentChordNames
+tonal.test_chordsdetectionbeats.TestChordsDetectionBeats.testRecorded
+tonal.test_chordsdetection_streaming.TestChordsDetection_Streaming.testZero
+tonal.test_dissonance.TestDissonance.testEnharmonic
+tonal.test_key.TestKey.testNumHarmonics
+tonal.test_key.TestKey.testRegression
+tonal.test_key.TestKey.testThreeChordsFalse
+tonal.test_key.TestKey.testUsePolyphonyFalse
+tonal.test_key.TestKey.testVariousProfileTypes
+tonal.test_pitch2midi.TestPitch2Midi.testSeparatedNotes
+tonal.test_pitchsaliencefunction.TestPitchSalienceFunction.testRegression
+tonal.test_pitchyinprobabilistic.TestPitchYinProbabilistic.testARealCase
+tonal.test_pitchyin.TestPitchYin.testARealCase

@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: harmonicbpm
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/harmonicbpm/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_harmonicbpm
+    libfuzzer: true
+    timeout: 10

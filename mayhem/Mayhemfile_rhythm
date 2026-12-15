@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: rhythm
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/rhythm/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_rhythm
+    libfuzzer: true
+    timeout: 10

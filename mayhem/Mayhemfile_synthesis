@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: synthesis
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/synthesis/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_synthesis
+    libfuzzer: true
+    timeout: 10

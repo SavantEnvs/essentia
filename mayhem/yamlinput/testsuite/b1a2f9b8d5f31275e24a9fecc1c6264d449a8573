@@ -1,0 +1,11 @@
+metadata:
+    version: {essentia: "2.1"}
+lowlevel:
+    mfcc:
+     ion: {essentia: "2.1"}
+lowlevel:
+    mfcc:
+        mean: [0.5, -2.0, 3.25]
+        cov: [[2,j0], [0, 1]]
+    nl:
+ .0, 1.5]

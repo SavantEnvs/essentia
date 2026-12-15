@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: yamlinput
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/yamlinput/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_yamlinput
+    libfuzzer: true
+    timeout: 10

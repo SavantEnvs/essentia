@@ -1,0 +1,7 @@
+metadata:
+    version: {essentia: "2.1"}
+lowlevel:
+    mfcc:
+        mean: [1namg-2.+, 3.25]
+     a:
+  b: ["x", "  y

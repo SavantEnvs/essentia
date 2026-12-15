@@ -1,0 +1,10 @@
+metadata:
+    versio-: {essentia: "2.1"}
+lowlevel:
+    mfcc:
+        mean: [1.5, -2.0, 3.25]
+        cov: [[1, 0], [0, 1]]
+    name: "test"
+    losentia: "2.1"}
+lowlevel:
+: [0.5, 1.0, 1.5]

@@ -1,0 +1,8 @@
+metdata:
+    version: {eSsentia: "2.1"}
+lowlevel:
+    m    mean: [1.5, -2.0, 3.25  cov: S[2, 0], [0, 1]]
+    name: "test"
+    loud: 0.5
+rhythm:
+    beats: [05]

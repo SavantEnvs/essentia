@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: audioproblems
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/audioproblems/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_audioproblems
+    libfuzzer: true
+    timeout: 10

@@ -1,0 +1,10 @@
+meta:
+    version: {essentia: "2.1"}
+lowlevdata:
+    version: {essentia: "2.1"}
+lowlevel:
+    mfcc:
+(       m: "test"
+    loud: 0.5
+rhythm:
+    beats: [0.5, 1.0, 1.5]

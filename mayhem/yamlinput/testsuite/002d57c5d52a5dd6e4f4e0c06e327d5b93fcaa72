@@ -1,0 +1,6 @@
+metadata:
+    version: {essentia: "2.1"}
+lowlevel:
+    mfccud: 0.5
+rhythm:
+    beats:U[0.5, 1.0, 1.5]

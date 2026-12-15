@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: networkparser
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/networkparser/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_networkparser
+    libfuzzer: true
+    timeout: 10

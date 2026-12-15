@@ -1,0 +1,9 @@
+project: savantenvs/essentia
+target: metadatareader
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/metadatareader/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_metadatareader
+    libfuzzer: true
+    timeout: 10

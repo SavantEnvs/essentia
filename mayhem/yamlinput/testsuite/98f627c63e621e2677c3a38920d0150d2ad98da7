@@ -1,0 +1,5 @@
+metadata:
+~    version: {essentia: "2.1"}
+lowlevel:
+    mfccud:00.5
+rhytbeats: [0.5, 7.0, 0.5]

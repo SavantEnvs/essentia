@@ -1,0 +1,9 @@
+metadata:
+    version: {essentia: "2.1"}
+lowlevel:
+    mfcc:
+       0], [0, 1]]
+    name: "test"
+    loud: 0.5
+rhythm:
+    beats: [05]
